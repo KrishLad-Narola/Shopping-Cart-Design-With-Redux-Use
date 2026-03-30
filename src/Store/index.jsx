@@ -1,0 +1,40 @@
+
+import { combineReducers, createStore } from 'redux'
+import productsReducer from './productReducer'
+import cartReducer, {
+  addCartItem,
+  decreaseCartItemQuantity,
+  increaseCartItemQuantity,
+} from './cartReducer'
+import wishListReducer, {
+  addWishListItem,
+  removeWishListItem,
+} from './wishListreducer'
+
+const reducer = combineReducers({
+  products: productsReducer,
+  cartItems: cartReducer,
+  wishList: wishListReducer,
+})
+
+export const store = createStore(
+  reducer,
+  typeof window !== 'undefined' &&
+    window.__REDUX_DEVTOOLS_EXTENSION__ &&
+    window.__REDUX_DEVTOOLS_EXTENSION__()
+)
+// console.log(store)
+
+// store.dispatch(addCartItem(1))
+// store.dispatch(addCartItem(12))
+
+// store.dispatch(increaseCartItemQuantity(12))
+
+// store.dispatch(decreaseCartItemQuantity(12))
+// store.dispatch(decreaseCartItemQuantity(12))
+
+// store.dispatch(addWishListItem(18))
+// store.dispatch(addWishListItem(11))
+
+// store.dispatch(removeWishListItem(11))
+// store.dispatch(removeWishListItem(18))
